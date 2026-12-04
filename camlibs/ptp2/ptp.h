@@ -4376,6 +4376,10 @@ struct _PTPParams {
 #endif
 	unsigned char		eos_lv_histogram[PTP_CANON_EOS_LV_HISTOGRAM_SIZE];
 	int			eos_lv_histogram_valid;
+	/* Zoom position (follows the AF frame) from the last type-5 LV record
+	 * of CapturePreview (0x9153), returned by eoszoomposition. */
+	uint32_t		eos_zoompos_x;
+	uint32_t		eos_zoompos_y;
 
 	/* PTP: Nikon specifics */
 	int			controlmode;
