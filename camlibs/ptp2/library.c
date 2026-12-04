@@ -3772,6 +3772,7 @@ camera_capture_preview (Camera *camera, CameraFile *file, GPContext *context)
 				 * ... data ...
 				 *
 				 * 1 / 9 / 11: JPEG preview
+				 * 5: zoom position x,y (uint32 each), cached below
 				 * 17 (0x11): planar YRGB histogram (4096 bytes), cached below
 				 */
 
@@ -3854,6 +3855,10 @@ camera_capture_preview (Camera *camera, CameraFile *file, GPContext *context)
 							} else {
 								GP_LOG_D ("get_viewfinder_image header: len=%d type=%d", len, type);
 								GP_LOG_DATA ((char*)xdata, len, "get_viewfinder_image header:");
+								if (type == 5 && len >= 16) {
+									params->eos_zoompos_x = dtoh32a(xdata+8);
+									params->eos_zoompos_y = dtoh32a(xdata+12);
+								}
 							}
 							xdata = xdata+len;
 						}
